@@ -1,32 +1,35 @@
 <template>
-  <ContentDoc v-slot="{ doc }" :query="query">
-    <ContentRenderer :value="doc" class="prose m-a" />
-
-    <PostsGrid
-      v-for="year in years"
-      :key="year"
-      :title="year"
-      :items="postsGroupByYear[year]"
-      class="container"
-    />
-  </ContentDoc>
+  <div v-if="page">
+    <header class="page-heading prose">
+      <p class="page-kicker">
+        {{ $t('home.writing') }}
+      </p>
+      <h1>{{ page.title }}</h1>
+      <p>{{ page.description }}</p>
+    </header>
+    <ContentRenderer v-if="page.body.value.length" :value="page" class="prose" />
+    <PostsGrid v-for="[year, items] in years" :key="year" :title="year" :items="items" />
+  </div>
 </template>
 
 <script setup lang="ts">
   import type { PostsItem } from '~/types'
 
-  const { query } = useLocaleContent()
-  const { getPosts } = usePosts()
-  const posts = await getPosts()
+  const { data } = await useLocaleContent()
+  const page = computed(() => data.value?.page)
+  useDocumentSeo(page)
 
-  const postsGroupByYear = posts.reduce<Record<string, PostsItem[]>>((acc, post) => {
-    if (!Object.hasOwn(acc, post.year)) {
-      acc[post.year] = []
+  const { data: posts } = await usePosts()
+  const years = computed(() => {
+    const groups = new Map<number, PostsItem[]>()
+    for (const post of posts.value || []) {
+      const current = groups.get(post.year) ?? []
+      current.push(post)
+      groups.set(post.year, current)
     }
-
-    acc[post.year].push(post)
-
-    return acc
-  }, {})
-  const years = Object.keys(postsGroupByYear).sort((a, b) => Number.parseInt(b) - Number.parseInt(a))
+    return [...groups].map(([year, items]) => [
+      String(year),
+      items,
+    ] as const)
+  })
 </script>

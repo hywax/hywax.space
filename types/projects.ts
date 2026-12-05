@@ -1,14 +1,8 @@
-import type { MarkdownParsedContent } from '@nuxt/content/dist/runtime/types'
-
 export interface ProjectsItem {
   name: string
   description: string
   link: string
-  icon?: boolean
-}
-
-export interface ProjectsContent extends MarkdownParsedContent {
-  projects: ProjectsItem[]
+  icon?: string
 }
 
 export interface ContributionsItem {

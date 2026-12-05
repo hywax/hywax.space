@@ -1,4 +1,5 @@
 import type { ContributionsItem } from '~/types'
+import { contributionsFallback } from './contributions-fallback'
 
 interface GraphQLResponse {
   data: {
@@ -49,9 +50,14 @@ const queryContributions = `{
 export async function useContributions(): Promise<ContributionsItem[]> {
   const config = useRuntimeConfig()
 
+  if (!config.github.token) {
+    return contributionsFallback
+  }
+
   try {
     const response = await $fetch<GraphQLResponse>('https://api.github.com/graphql', {
       method: 'POST',
+      timeout: 5000,
       headers: {
         'Authorization': `Bearer ${config.github.token}`,
         'Content-Type': 'application/json',
@@ -69,9 +75,7 @@ export async function useContributions(): Promise<ContributionsItem[]> {
         url: repository.url,
         star: repository.stargazers.totalCount,
       }))
-  } catch (e) {
-    // ...
+  } catch {
+    return contributionsFallback
   }
-
-  return []
 }

@@ -1,8 +1,11 @@
 <template>
-  <article class="prose m-a">
-    <ContentDoc v-slot="{ doc }" :query="query">
-      <ContentRenderer :value="doc" />
-    </ContentDoc>
+  <article v-if="page" class="prose">
+    <NuxtLink :to="localePath('projects')" class="text-link article-back">
+      <span aria-hidden="true">←</span> {{ $t('projects.title') }}
+    </NuxtLink>
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.description }}</p>
+    <ContentRenderer v-if="page.body.value.length" :value="page" />
 
     <a href="https://github.com/hywax/lxc-idmapper" target="_blank" rel="nofollow"><span class="i-uil:github-alt" /> {{ $t('projects.view.github') }}</a>
     <a href="https://www.npmjs.com/package/lxc-idmapper" target="_blank" rel="nofollow" class="ml-3"><span class="i-teenyicons:npm-solid" /> {{ $t('projects.view.npm') }}</a>
@@ -21,10 +24,10 @@
       <tbody>
         <tr v-for="(item, index) in items" :key="index">
           <td>
-            <input v-model="item.containerId" type="number" :placeholder="$t('projects.lxcIdMapper.mapping.table.placeholder', [1000])" class="h-10 border mt-1 rounded border-gray:10 bg-gray:10 px-4 w-full placeholder:color-gray:40 outline-none">
+            <input v-model="item.containerId" :aria-label="`${$t('projects.lxcIdMapper.mapping.table.containerId')} ${index + 1}`" type="number" :placeholder="$t('projects.lxcIdMapper.mapping.table.placeholder', [1000])" class="h-10 border mt-1 rounded border-gray:10 bg-gray:10 px-4 w-full placeholder:color-gray:40">
           </td>
           <td>
-            <input v-model="item.hostId" type="number" :placeholder="$t('projects.lxcIdMapper.mapping.table.placeholder', [1005])" class="h-10 border mt-1 rounded border-gray:10 bg-gray:10 px-4 w-full placeholder:color-gray:40 outline-none">
+            <input v-model="item.hostId" :aria-label="`${$t('projects.lxcIdMapper.mapping.table.hostId')} ${index + 1}`" type="number" :placeholder="$t('projects.lxcIdMapper.mapping.table.placeholder', [1005])" class="h-10 border mt-1 rounded border-gray:10 bg-gray:10 px-4 w-full placeholder:color-gray:40">
           </td>
         </tr>
       </tbody>
@@ -45,11 +48,15 @@
 </template>
 
 <script setup lang="ts">
-  import { type MapperMatch, mapper } from 'lxc-idmapper'
+  import type { MapperMatch } from 'lxc-idmapper'
+  import { mapper } from 'lxc-idmapper'
 
   type MapperMatchNullable = { [P in keyof MapperMatch]: MapperMatch[P] | null }
 
-  const { query } = useLocaleContent()
+  const localePath = useLocalePath()
+  const { data } = await useLocaleContent()
+  const page = computed(() => data.value?.page)
+  useDocumentSeo(page)
 
   const items = ref<MapperMatchNullable[]>([
     { containerId: null, hostId: null },
@@ -58,7 +65,8 @@
   const countEmptyItems = computed(() => items.value.filter((item) => !item.containerId && !item.hostId).length)
 
   watch(items, (newItems) => {
-    if (newItems.length > 0 && newItems[newItems.length - 1].containerId !== null && newItems[newItems.length - 1].hostId !== null) {
+    const last = newItems.at(-1)
+    if (last && last.containerId !== null && last.hostId !== null) {
       items.value.push({ containerId: null, hostId: null })
     }
 

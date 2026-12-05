@@ -1,5 +1,5 @@
 import type { ContributionsItem } from '~/types'
 
-export default cachedEventHandler(async (): Promise<ContributionsItem[]> => {
+export default defineCachedEventHandler(async (): Promise<ContributionsItem[]> => {
   return await useContributions()
 }, { maxAge: 60 })

@@ -3,6 +3,7 @@ import antfu from '@antfu/eslint-config'
 export default antfu(
   {
     typescript: true,
+    test: false,
     vue: {
       overrides: {
         'vue/block-order': [
@@ -11,7 +12,11 @@ export default antfu(
             order: ['template', 'script', 'style'],
           },
         ],
-        'vue/script-indent': ['error', 2, { baseIndent: 1 }],
+        'vue/script-indent': [
+          'error',
+          2,
+          { baseIndent: 1 },
+        ],
         'style/indent': 'off',
       },
     },
@@ -23,6 +28,11 @@ export default antfu(
     },
   },
   {
-    ignores: ['.github', '.output', 'dist', 'node_modules'],
+    ignores: [
+      '.github',
+      '.output',
+      'dist',
+      'node_modules',
+    ],
   },
 )

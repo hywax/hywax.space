@@ -1,17 +1,16 @@
 <template>
-  <NavBar />
-
-  <main class="py-10">
-    <slot />
-  </main>
-
-  <Footer />
+  <div class="site-frame">
+    <a class="site-skip" href="#site-content">
+      {{ locale === 'ru' ? 'Перейти к содержанию' : 'Skip to content' }}
+    </a>
+    <NavBar />
+    <main id="site-content" class="site-shell site-main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </div>
 </template>
 
 <script setup lang="ts">
-  useHead({
-    bodyAttrs: {
-      class: 'font-sans text-gray-700 dark:text-gray-200 px-4 md:px-10',
-    },
-  })
+  const { locale } = useI18n()
 </script>

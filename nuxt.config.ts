@@ -1,10 +1,14 @@
+import { SITE_URL } from './shared/utils/site'
+
 export default defineNuxtConfig({
+  srcDir: '.',
+  compatibilityDate: '2026-12-05',
   devtools: {
     enabled: false,
   },
   runtimeConfig: {
     host: {
-      url: '',
+      url: SITE_URL,
     },
     github: {
       token: '',
@@ -57,50 +61,51 @@ export default defineNuxtConfig({
     classSuffix: '',
   },
   content: {
-    locales: ['en', 'ru'],
-    defaultLocale: 'en',
-    navigation: {
-      fields: ['publishedAt'],
-    },
-    highlight: {
-      theme: {
-        default: 'vitesse-light',
-        dark: 'vitesse-dark',
-      },
-    },
-    markdown: {
-      remarkPlugins: ['remark-reading-time'],
+    experimental: { nativeSqlite: true },
+    database: { type: 'sqlite', filename: '.data/content/contents.sqlite' },
+  },
+  hooks: {
+    'content:file:afterParse': function ({ file, content }) {
+      if (content.publishedAt && typeof file.body === 'string') {
+        const words = file.body.replace(/^---[\s\S]*?---\s*/, '').match(/[\p{L}\p{N}]+/gu)
+        content.readingMinutes = Math.max(1, Math.ceil((words?.length ?? 0) / 200))
+      }
     },
   },
   i18n: {
     langDir: 'locales',
+    baseUrl: SITE_URL,
+    trailingSlash: true,
     strategy: 'prefix_except_default',
     defaultLocale: 'en',
-    detectBrowserLanguage: {
-      useCookie: true,
-      alwaysRedirect: true,
-    },
+    // Each locale has its own prerendered URL. Do not re-locale static HTML on hydration.
+    detectBrowserLanguage: false,
     locales: [
       {
         code: 'en',
-        iso: 'en-US',
+        language: 'en-US',
         name: 'English',
         file: 'en-US.json',
       },
       {
         code: 'ru',
-        iso: 'ru-RU',
+        language: 'ru-RU',
         name: 'Русский',
         file: 'ru-RU.json',
       },
     ],
   },
-  robots: {
-    configPath: '~/config/robots',
-  },
+  site: { url: SITE_URL },
+  robots: { sitemap: `${SITE_URL}/sitemap.xml` },
   nitro: {
     prerender: {
-      routes: ['/sitemap.xml'],
+      routes: [
+        '/sitemap.xml',
+        '/robots.txt',
+        '/contributions',
+        '/ru/',
+      ],
+      failOnError: true,
     },
   },
 })

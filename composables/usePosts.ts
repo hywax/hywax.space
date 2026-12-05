@@ -1,31 +1,30 @@
-import type { PostsContent, PostsItem } from '~/types'
+import type { PostsItem } from '~/types'
+import { withTrailingSlash } from '~~/shared/utils/site'
 
 export function usePosts() {
   const { locale } = useI18n()
+  return useAsyncData(computed(() => `posts:${locale.value}`), async (): Promise<PostsItem[]> => {
+    const list = await queryCollection(locale.value === 'ru'
+      ? 'ru'
+      : 'en')
+      .where('publishedAt', 'IS NOT NULL')
+      .where('publishedAt', '<>', '')
+      .order('publishedAt', 'DESC')
+      .select('title', 'description', 'path', 'readingMinutes', 'publishedAt')
+      .all()
 
-  const getPosts = async (limit = 0): Promise<PostsItem[]> => {
-    const list = await queryContent<PostsContent>('posts')
-      .where({
-        _locale: toValue(locale.value),
-        publishedAt: {
-          $exists: true,
-        },
-      })
-      .sort({ publishedAt: -1 })
-      .limit(limit)
-      .find()
-
-    return list.map((content): PostsItem => ({
-      name: content.title!,
-      description: content.description || '',
-      link: content._path!,
-      readingTime: formatReadingTime(content.readingTime.minutes),
-      published: formatDate(content.publishedAt, locale.value),
-      year: new Date(content.publishedAt).getFullYear(),
-    }))
-  }
-
-  return {
-    getPosts,
-  }
+    return list.flatMap((item) => item.publishedAt
+      ? [
+          {
+            name: item.title,
+            description: item.description,
+            link: withTrailingSlash(item.path),
+            readingTime: String(item.readingMinutes || 1),
+            published: formatDate(item.publishedAt, locale.value),
+            date: item.publishedAt,
+            year: Number(item.publishedAt.slice(0, 4)),
+          },
+        ]
+      : [])
+  })
 }

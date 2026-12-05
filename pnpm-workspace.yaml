@@ -1,0 +1,13 @@
+minimumReleaseAgeExcludePrune: true
+minimumReleaseAgeExclude:
+  - '@iconify/utils@3.1.8'
+  - '@vue/language-core@3.4.0'
+  - vue-tsc@3.4.0
+
+trustPolicy: no-downgrade
+shellEmulator: true
+
+allowBuilds:
+  '@parcel/watcher': true
+  better-sqlite3: false
+  esbuild: true

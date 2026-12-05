@@ -1,8 +1,11 @@
 <template>
-  <article class="prose m-a">
-    <ContentDoc v-slot="{ doc }" :query="query">
-      <ContentRenderer :value="doc" />
-    </ContentDoc>
+  <article v-if="page" class="prose">
+    <NuxtLink :to="localePath('projects')" class="text-link article-back">
+      <span aria-hidden="true">←</span> {{ $t('projects.title') }}
+    </NuxtLink>
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.description }}</p>
+    <ContentRenderer v-if="page.body.value.length" :value="page" />
 
     <a href="https://github.com/hywax/muuto" target="_blank" rel="nofollow"><span class="i-uil:github-alt" /> {{ $t('projects.view.github') }}</a>
     <a href="https://www.npmjs.com/package/muuto" target="_blank" rel="nofollow" class="ml-3"><span class="i-teenyicons:npm-solid" /> {{ $t('projects.view.npm') }}</a>
@@ -28,7 +31,10 @@
 <script setup lang="ts">
   import muuto from 'muuto'
 
-  const { query } = useLocaleContent()
+  const localePath = useLocalePath()
+  const { data } = await useLocaleContent()
+  const page = computed(() => data.value?.page)
+  useDocumentSeo(page)
 
   const words = ref<string[]>([])
 
@@ -41,7 +47,7 @@
   })
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
   .preview {
     background-color: var(--surface);
   }
