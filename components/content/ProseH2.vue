@@ -8,7 +8,6 @@
     >
       #
     </a>
-    <slot v-else />
   </h2>
 </template>
 
@@ -18,5 +17,5 @@
   const props = defineProps<{ id?: string }>()
 
   const { headings } = useRuntimeConfig().public.mdc
-  const generate = computed(() => props.id && headings?.anchorLinks?.h2)
+  const generate = computed(() => props.id && headings?.anchorLinks !== false)
 </script>

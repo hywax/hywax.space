@@ -1,24 +1,31 @@
 <template>
-  <h2 class="mt-12 mb-8 font-bold text-center text-lg op75">
-    {{ title }}
-  </h2>
-
-  <div class="grid grid-cols-1 gap-y-2 gap-x-4 md:grid-cols-2 lg:grid-cols-3">
-    <ContributedCard
-      v-for="(item, key) in items"
-      :key="key"
-      :item="item"
-    />
-  </div>
+  <section class="index-section">
+    <h2>{{ title }}</h2>
+    <ul v-if="items.length" class="index-list contribution-list">
+      <li v-for="item in items" :key="item.url">
+        <ContributedCard :item="item" />
+      </li>
+    </ul>
+    <a v-else class="text-link" :href="social.github" rel="noopener noreferrer" target="_blank">
+      GitHub <span aria-hidden="true">↗</span>
+    </a>
+  </section>
 </template>
 
 <script setup lang="ts">
   import type { ContributionsItem } from '~/types'
 
-  export interface Props {
-    title: string
-    items: ContributionsItem[]
-  }
+  defineProps<{ title: string, items: ContributionsItem[] }>()
 
-  defineProps<Props>()
+  const { social } = useAppConfig()
 </script>
+
+<style scoped>
+  @media (min-width: 720px) {
+    .contribution-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2rem;
+    }
+  }
+</style>

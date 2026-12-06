@@ -1,16 +1,13 @@
-import { defineConfig, presetAttributify, presetIcons, presetMini, presetTypography, presetUno, presetWebFonts, transformerDirectives } from 'unocss'
 import { FileSystemIconLoader } from '@iconify/utils/lib/loader/node-loaders'
+import { defineConfig, presetAttributify, presetIcons, presetWind3 } from 'unocss'
 
 export default defineConfig({
   content: {
-    filesystem: [
-      'content/**/*.md',
-    ],
+    filesystem: ['content/**/*.md'],
   },
   presets: [
-    presetUno(),
+    presetWind3(),
     presetAttributify(),
-    presetMini(),
     presetIcons({
       extraProperties: {
         'display': 'inline-block',
@@ -22,15 +19,5 @@ export default defineConfig({
         custom: FileSystemIconLoader('./assets/icons'),
       },
     }),
-    presetTypography(),
-    presetWebFonts({
-      fonts: {
-        sans: 'Inter:400,600,800',
-        mono: 'DM Mono:400,600',
-      },
-    }),
-  ],
-  transformers: [
-    transformerDirectives(),
   ],
 })

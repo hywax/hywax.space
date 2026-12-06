@@ -2,20 +2,16 @@
   "site": {
     "license": "Code licensed under {code}, content licensed under {content}"
   },
-
   "langSwitcher": {
     "change": "Change language"
   },
-
   "themeSwitcher": {
     "lightModeSwitch": "Switch to light theme",
     "darkModeSwitch": "Switch to dark theme"
   },
-
   "about": {
     "title": "About"
   },
-
   "projects": {
     "title": "Projects",
     "contributions": "GitHub Contributions",
@@ -23,20 +19,18 @@
       "npm": "View on Npm",
       "github": "View on Github"
     },
-
     "muuto": {
       "preview": "Preview",
       "reload": "Reload",
       "code": "Code"
     },
-
     "lxcIdMapper": {
       "mapping": {
         "title": "Mapper",
         "text": "Fill in all necessary comparisons in the table",
         "table": {
-          "hostId": "Container ID",
-          "containerId": "Host ID",
+          "hostId": "Host ID",
+          "containerId": "Container ID",
           "placeholder": "Example: {0}"
         }
       },
@@ -46,11 +40,19 @@
       }
     }
   },
-
   "blog": {
     "title": "Blog",
     "meta": {
       "reading": "{0} min"
     }
+  },
+  "home": {
+    "kicker": "Personal site · Hywax",
+    "title": "Hi, I’m Alex.",
+    "intro": "Frontend tech lead and open-source developer. I build with Nuxt and tinker with smart homes and 3D models.",
+    "projects": "Selected projects",
+    "allProjects": "All projects",
+    "writing": "Writing",
+    "allPosts": "All posts"
   }
 }

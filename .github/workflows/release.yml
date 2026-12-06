@@ -23,25 +23,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
-          cache: yarn
+          node-version-file: .node-version
+          cache: pnpm
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Install dependencies
-        run: yarn install
+        run: pnpm install --frozen-lockfile
+        env:
+          HUSKY: 0
       - name: Build with Nuxt
-        run: yarn generate
+        run: pnpm generate
         env:
           NUXT_HOST_URL: ${{ secrets.NUXT_HOST_URL  }}
           NUXT_GITHUB_TOKEN: ${{ secrets.NUXT_GITHUB_TOKEN  }}
+      - name: Verify generated site
+        run: pnpm test:static
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           name: github-pages
           path: .output/public
@@ -59,4 +65,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

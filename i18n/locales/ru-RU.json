@@ -2,20 +2,16 @@
   "site": {
     "license": "Код лицензирован под {code}, контент лицензирован под {content}"
   },
-
   "langSwitcher": {
     "change": "Смена языка"
   },
-
   "themeSwitcher": {
     "lightModeSwitch": "Переключиться на светлую тему",
     "darkModeSwitch": "Переключиться на темную тему"
   },
-
   "about": {
     "title": "Обо мне"
   },
-
   "projects": {
     "title": "Проекты",
     "contributions": "Вклад на GitHub",
@@ -23,20 +19,18 @@
       "npm": "Перейти в Npm",
       "github": "Перейти в Github"
     },
-
     "muuto": {
       "preview": "Пример",
       "reload": "Перезагрузить",
       "code": "Код"
     },
-
     "lxcIdMapper": {
       "mapping": {
         "title": "Mapper",
         "text": "Заполните все необходимые сравнения в таблице",
         "table": {
-          "hostId": "Хост ID",
-          "containerId": "Контейнер ID",
+          "hostId": "ID хоста",
+          "containerId": "ID контейнера",
           "placeholder": "Пример: {0}"
         }
       },
@@ -46,11 +40,19 @@
       }
     }
   },
-
   "blog": {
     "title": "Блог",
     "meta": {
       "reading": "{0} мин"
     }
+  },
+  "home": {
+    "kicker": "Личный сайт · Hywax",
+    "title": "Привет, я Саша.",
+    "intro": "Руковожу фронтенд-разработкой и делаю проекты с открытым кодом. Пишу на Nuxt, занимаюсь умным домом и 3D-моделированием.",
+    "projects": "Избранные проекты",
+    "allProjects": "Все проекты",
+    "writing": "Заметки",
+    "allPosts": "Все статьи"
   }
 }

@@ -1,17 +1,21 @@
 <template>
-  <div class="max-w-300 mx-auto">
-    <ContentDoc v-slot="{ doc }" :query="query">
-      <ContentRenderer :value="doc" class="prose text-center m-a" />
-
-      <ProjectsGrid v-for="(group, key) in doc.groups" :key="key" :title="group.title" :items="group.projects" />
-
-      <ContributedGrid :title="$t('projects.contributions')" :items="contributions" />
-    </ContentDoc>
+  <div v-if="page">
+    <header class="page-heading prose">
+      <p class="page-kicker">
+        Open source
+      </p>
+      <h1>{{ page.title }}</h1>
+      <p>{{ page.description }}</p>
+    </header>
+    <ContentRenderer v-if="page.body.value.length" :value="page" class="prose" />
+    <ProjectsGrid v-for="group in page.groups" :key="group.title" :title="group.title" :items="group.projects" />
+    <ContributedGrid :title="$t('projects.contributions')" :items="contributions || []" />
   </div>
 </template>
 
 <script setup lang="ts">
-  const { query } = useLocaleContent()
-  const { getContributions } = useProjects()
-  const contributions = await getContributions()
+  const { data } = await useLocaleContent()
+  const page = computed(() => data.value?.page)
+  useDocumentSeo(page)
+  const { data: contributions } = await useContributionsList()
 </script>

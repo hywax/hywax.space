@@ -15,18 +15,22 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
       - name: Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version-file: .node-version
 
       - name: Install dependencies
-        run: yarn install
+        run: pnpm install --frozen-lockfile
+        env:
+          HUSKY: 0
 
       - name: ESLint
-        run: yarn lint:es
+        run: pnpm lint:es
 
       - name: Types
-        run: yarn test:type
+        run: pnpm test:type
