@@ -4,7 +4,7 @@
     :locale="target"
     :lang="target"
     :hreflang="target"
-    :aria-label="target === 'ru' ? 'Русская версия' : 'English version'"
+    :aria-label="target === 'ru' ? 'RU, русская версия' : 'EN, English version'"
   >
     {{ target.toUpperCase() }}
   </SwitchLocalePathLink>
