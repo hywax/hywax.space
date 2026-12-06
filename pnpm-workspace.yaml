@@ -11,3 +11,6 @@ allowBuilds:
   '@parcel/watcher': true
   better-sqlite3: false
   esbuild: true
+
+patchedDependencies:
+  lxc-idmapper@0.1.1: patches/lxc-idmapper@0.1.1.patch
