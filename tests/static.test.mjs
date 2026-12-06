@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
+import { mapper } from 'lxc-idmapper'
 
 const readOutput = (path) => readFile(new URL(`../.output/public/${path}`, import.meta.url), 'utf8')
 const routes = [
@@ -80,4 +81,21 @@ test('robots and sitemap advertise the 12 canonical URLs', async () => {
   ].map(([, location]) => location)
   assert.deepEqual(new Set(locations), new Set(routes.flatMap((route) => [`${domain}${route}`, `${domain}ru/${route}`])))
   assert.equal(locations.length, 12)
+})
+
+test('LXC ID Mapper generates disjoint ranges and grants the host IDs', () => {
+  const { idMap, subId } = mapper([
+    { containerId: 44, hostId: 44 },
+    { containerId: 106, hostId: 104 },
+  ])
+  assert.equal(idMap[2], '45 100045 61')
+  assert.deepEqual(subId, ['root:44:1', 'root:104:1'])
+  let next = 0
+  for (const range of idMap) {
+    const [start, , count] = range.split(' ').map(Number)
+    assert.equal(start, next)
+    assert.ok(count > 0)
+    next += count
+  }
+  assert.equal(next, 65536)
 })

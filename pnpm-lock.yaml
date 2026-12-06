@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  lxc-idmapper@0.1.1: 652777a839230366a46ac02eadc98ad96ec228240ba0f65b807b9abf685326ef
+
 importers:
 
   .:
@@ -28,7 +31,7 @@ importers:
         version: 15.1.0(6ec44c10e4e74ee259e3602b8ad94185)
       lxc-idmapper:
         specifier: 0.1.1
-        version: 0.1.1
+        version: 0.1.1(patch_hash=652777a839230366a46ac02eadc98ad96ec228240ba0f65b807b9abf685326ef)
       muuto:
         specifier: 2.0.2
         version: 2.0.2
@@ -10338,7 +10341,7 @@ snapshots:
     dependencies:
       yallist: 3.1.1
 
-  lxc-idmapper@0.1.1: {}
+  lxc-idmapper@0.1.1(patch_hash=652777a839230366a46ac02eadc98ad96ec228240ba0f65b807b9abf685326ef): {}
 
   magic-string-ast@1.0.3:
     dependencies:

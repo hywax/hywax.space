@@ -1,0 +1,36 @@
+diff --git a/dist/lxc-idmapper.cjs b/dist/lxc-idmapper.cjs
+index e63907773bc1c47aef7712cf3f2d51b5b4d911cf..bc591ef587fe1ce767aa293177a70f41eef636a1 100644
+--- a/dist/lxc-idmapper.cjs
++++ b/dist/lxc-idmapper.cjs
+@@ -1 +1 @@
+-"use strict";Object.defineProperty(exports,Symbol.toStringTag,{value:"Module"});function c(n){const t=[];for(const[o,e]of n.entries()){const{containerId:r,hostId:i}=e;o===0?t.push(`0 100000 ${r}`):n[o].containerId!==n[o-1].containerId+1&&t.push(`${n[o-1].containerId+1} ${n[o-1].containerId+100001} ${r-n[o-1].containerId}`),t.push(`${r} ${i} 1`),o===n.length-1&&t.push(`${r+1} ${r+100001} ${65535-r}`)}return t}function d(n){return n.map(t=>`root:${t.containerId}:1`)}function u(n){return n.toSorted((t,o)=>t.containerId-o.containerId)}function a(n){const t=u(n),o=c(t),e=d(t);return{idMap:o,subId:e}}exports.mapper=a;
++"use strict";Object.defineProperty(exports,Symbol.toStringTag,{value:"Module"});function c(n){const t=[];for(const[o,e]of n.entries()){const{containerId:r,hostId:i}=e;o===0?t.push(`0 100000 ${r}`):n[o].containerId!==n[o-1].containerId+1&&t.push(`${n[o-1].containerId+1} ${n[o-1].containerId+100001} ${r-n[o-1].containerId-1}`),t.push(`${r} ${i} 1`),o===n.length-1&&t.push(`${r+1} ${r+100001} ${65535-r}`)}return t}function d(n){return n.map(t=>`root:${t.hostId}:1`)}function u(n){return n.toSorted((t,o)=>t.containerId-o.containerId)}function s(n){const t=u(n),o=c(t),e=d(t);return{idMap:o,subId:e}}exports.mapper=s;
+diff --git a/dist/lxc-idmapper.js b/dist/lxc-idmapper.js
+index ee80fb6891b032088ffc83f2102ae9be61f8298a..3385cd808325916ae6a25ca5bd43c2f0641fdce0 100644
+--- a/dist/lxc-idmapper.js
++++ b/dist/lxc-idmapper.js
+@@ -2,20 +2,20 @@ function c(n) {
+   const t = [];
+   for (const [o, e] of n.entries()) {
+     const { containerId: r, hostId: i } = e;
+-    o === 0 ? t.push(`0 100000 ${r}`) : n[o].containerId !== n[o - 1].containerId + 1 && t.push(`${n[o - 1].containerId + 1} ${n[o - 1].containerId + 100001} ${r - n[o - 1].containerId}`), t.push(`${r} ${i} 1`), o === n.length - 1 && t.push(`${r + 1} ${r + 100001} ${65535 - r}`);
++    o === 0 ? t.push(`0 100000 ${r}`) : n[o].containerId !== n[o - 1].containerId + 1 && t.push(`${n[o - 1].containerId + 1} ${n[o - 1].containerId + 100001} ${r - n[o - 1].containerId - 1}`), t.push(`${r} ${i} 1`), o === n.length - 1 && t.push(`${r + 1} ${r + 100001} ${65535 - r}`);
+   }
+   return t;
+ }
+ function d(n) {
+-  return n.map((t) => `root:${t.containerId}:1`);
++  return n.map((t) => `root:${t.hostId}:1`);
+ }
+ function u(n) {
+   return n.toSorted((t, o) => t.containerId - o.containerId);
+ }
+-function I(n) {
++function s(n) {
+   const t = u(n), o = c(t), e = d(t);
+   return { idMap: o, subId: e };
+ }
+ export {
+-  I as mapper
++  s as mapper
+ };
